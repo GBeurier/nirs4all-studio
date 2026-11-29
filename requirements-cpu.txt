@@ -18,7 +18,7 @@ packaging>=24.0
 platformdirs>=4.0.0
 
 # Crash reporting (optional — active only when SENTRY_DSN env var is set)
-sentry-sdk[fastapi]>=2.0.0
+sentry-sdk[fastapi]>=2.0.0,<3
 
 # nirs4all core (CPU-only installation)
 # Install with: pip install nirs4all (version: the `required` block of recommended-config.json)
