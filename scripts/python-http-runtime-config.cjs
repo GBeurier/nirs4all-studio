@@ -15,7 +15,7 @@ const BACKEND_COMMON_PACKAGES = Object.freeze([
   "pyyaml>=6.0",
   "packaging>=24.0",
   "platformdirs>=4.0.0",
-  "sentry-sdk[fastapi]>=2.0.0",
+  "sentry-sdk[fastapi]>=2.0.0,<3",
   "orjson>=3.10.0",
   "msgpack>=1.0.0",
 ]);
