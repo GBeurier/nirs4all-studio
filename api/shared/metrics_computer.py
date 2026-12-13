@@ -186,6 +186,14 @@ def compute_spectral_statistics(X) -> dict[str, Any]:
     return _compute_spectral_statistics_studio(X)
 
 
+def _trapezoid(*args, **kwargs):
+    """Call ``np.trapezoid``, or ``np.trapz`` on NumPy versions before 2.0."""
+    import numpy as np
+
+    integrate = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+    return integrate(*args, **kwargs)
+
+
 class MetricsComputer:
     """Compute per-sample spectral descriptors.
 
@@ -298,13 +306,13 @@ class MetricsComputer:
 
         elif metric == 'auc':
             if wavelengths is not None and len(wavelengths) == n_features:
-                return np.trapz(X, wavelengths, axis=1)
-            return np.trapz(X, axis=1)
+                return _trapezoid(X, wavelengths, axis=1)
+            return _trapezoid(X, axis=1)
 
         elif metric == 'abs_auc':
             if wavelengths is not None and len(wavelengths) == n_features:
-                return np.trapz(np.abs(X), wavelengths, axis=1)
-            return np.trapz(np.abs(X), axis=1)
+                return _trapezoid(np.abs(X), wavelengths, axis=1)
+            return _trapezoid(np.abs(X), axis=1)
 
         # ======== Shape Metrics ========
         elif metric == 'baseline_slope':
